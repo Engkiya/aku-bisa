@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nalar — AI Chatbot Web, Asisten Soal &amp; Studio Gambar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+</head>
+<body>
+
+  <!-- ==================== LANDING PAGE ==================== -->
+  <div id="landing-view" class="view active">
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">NALAR</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#keunggulan">Keunggulan</a>
+          <a href="#kegunaan">Kegunaan</a>
+          <a href="#arsitektur">Teknologi</a>
+        </nav>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" data-open-workspace="natural">Mulai Ngobrol</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">WEB AI CHATBOT · TEKS, KODE &amp; STUDIO GAMBAR</p>
+            <h1 class="hero-title">
+              Asisten AI yang <em>nyambung</em> diajak ngobrol, bedah soal, hingga buat gambar.
+            </h1>
+            <p class="hero-lead">
+              Ajak diskusi pakai bahasa sehari-hari seperti ChatGPT, Gemini, atau Claude. Mendukung jawaban streaming real-time, pembacaan foto soal, pembuatan gambar dari teks, dan upscale resolusi 4K langsung di ruang obrolan.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary btn-lg" data-open-workspace="natural">Coba Chat Sekarang</button>
+              <button class="btn btn-outline btn-lg" data-open-workspace="gambar">Buat Gambar AI</button>
+            </div>
+
+            <div class="meta-strip">
+              <div class="meta-item">
+                <span class="meta-label">RESPON</span>
+                <span class="meta-value">Real-Time Streaming</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">VISUAL</span>
+                <span class="meta-value">Generate &amp; Upscale 4K</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">STATUS SERVER</span>
+                <span class="meta-value" id="landing-status">Memeriksa...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-preview" aria-label="Contoh percakapan Nalar">
+            <div class="preview-header">
+              <span class="mono-tag">OBROLAN &amp; STUDIO VISUAL</span>
+              <span class="mono-muted">streaming aktif</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-bubble-user">
+                Jelasin bedanya RAM sama ROM pakai analogi sehari-hari, sekalian bisa bikin gambar ilustrasi juga kan?
+              </div>
+              <div class="preview-bubble-ai">
+                <p>Bisa. Bayangin aja kamu lagi belajar di meja:</p>
+                <ul>
+                  <li><strong>RAM itu meja belajarmu.</strong> Makin luas mejanya, makin banyak buku bisa dibuka barengan tanpa lemot, tapi diberesin saat lampu dimatikan.</li>
+                  <li><strong>ROM / Storage itu rak bukumu.</strong> Isinya tetap tersimpan rapi meskipun komputer dimatikan.</li>
+                </ul>
+                <p>Untuk membuat gambar atau memperbesar foto ke 4K, tinggal pilih mode <strong>Buat / Edit Gambar</strong> atau <strong>Upscale 4K</strong> di kolom ketik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="keunggulan" class="section border-top">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">01 / PENGALAMAN CHAT PRO</span>
+            <h2>Satu ruang obrolan untuk teks, kode, analisis soal, dan gambar.</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="feature-card">
+              <span class="feature-num">01</span>
+              <h3>Obrolan Bahasa Sehari-hari</h3>
+              <p>Gaya bicara adaptif mengikuti caramu bertanya—santai untuk diskusi bebas, sistematis ketika membedah soal pelajaran atau tugas.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-num">02</span>
+              <h3>Generate &amp; Edit Gambar</h3>
+              <p>Ubah deskripsi teks menjadi ilustrasi visual langsung di dalam chat lengkap dengan tombol unduh file PNG berkualitas tinggi.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-num">03</span>
+              <h3>Upscale Gambar ke 4K</h3>
+              <p>Unggah foto atau ilustrasi lalu perbesar dimensinya secara fisik ke resolusi 4K UHD (3840 px) dengan penajaman detail di server.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="kegunaan" class="section border-top">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">02 / MODE KERJA</span>
+            <h2>Pilih mode atau biarkan Nalar mendeteksi perintahmu otomatis.</h2>
+          </div>
+
+          <div class="mode-list">
+            <div class="mode-row">
+              <div class="mode-info">
+                <span class="mono-tag">OBROLAN NATURAL</span>
+                <h3>Diskusi Bebas &amp; Tanya Jawab</h3>
+                <p>Untuk ngobrol santai, brainstorming ide, rangkuman materi, maupun analisis foto yang dilampirkan.</p>
+              </div>
+              <button class="btn btn-outline" data-open-workspace="natural">Buka Chat →</button>
+            </div>
+            <div class="mode-row">
+              <div class="mode-info">
+                <span class="mono-tag">BEDAH SOAL</span>
+                <h3>Penyelesaian Soal Lengkap</h3>
+                <p>Menjabarkan soal hitungan, pilihan ganda, maupun esai secara bertahap dari rumus dasar hingga jawaban akhir.</p>
+              </div>
+              <button class="btn btn-outline" data-open-workspace="soal">Buka Mode →</button>
+            </div>
+            <div class="mode-row">
+              <div class="mode-info">
+                <span class="mono-tag">BUAT / EDIT GAMBAR</span>
+                <h3>Generator Visual AI</h3>
+                <p>Membuat gambar baru dari perintah teks atau memodifikasi gambar yang kamu lampirkan.</p>
+              </div>
+              <button class="btn btn-outline" data-open-workspace="gambar">Buat Gambar →</button>
+            </div>
+            <div class="mode-row">
+              <div class="mode-info">
+                <span class="mono-tag">UPSCALE 4K</span>
+                <h3>Perbesar Resolusi Gambar ke 3840 px</h3>
+                <p>Meningkatkan dimensi fisik gambar lampiran menjadi 4K UHD siap unduh tanpa meninggalkan ruang obrolan.</p>
+              </div>
+              <button class="btn btn-outline" data-open-workspace="upscale">Coba 4K →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="arsitektur" class="section border-top">
+        <div class="container arch-grid">
+          <div>
+            <span class="eyebrow">03 / ARSITEKTUR WEB</span>
+            <h2>Terpisah rapi dan siap dijalankan online lewat Bitvise SSH.</h2>
+            <p class="muted-text">
+              Seluruh komunikasi ke model AI berjalan di server Python Flask dengan kunci API tersimpan aman di file <code>.env</code>, sedangkan gambar hasil generasi tersimpan otomatis di <code>static/generated/</code>.
+            </p>
+          </div>
+          <div class="arch-box">
+            <div class="arch-step"><span>Browser Client</span><code>HTML · CSS · Fetch Stream</code></div>
+            <div class="arch-arrow">↓ /api/chat/stream &amp; /api/image</div>
+            <div class="arch-step"><span>Backend Flask + Pillow</span><code>app.py + .env</code></div>
+            <div class="arch-arrow">↓ Multimodal &amp; Image Engine</div>
+            <div class="arch-step"><span>AI &amp; 4K Processor</span><code>Gemini API + Lanczos 4K</code></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer border-top">
+      <div class="container footer-inner">
+        <span><strong>NALAR</strong> — Project Web AI Chatbot</span>
+        <span class="mono-muted">Python Flask · Streaming SSE · Image &amp; 4K</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== CHAT WORKSPACE ==================== -->
+  <div id="workspace-view" class="view">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="brand brand-btn" id="back-to-landing" title="Kembali ke Landing Page">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">NALAR</span>
+        </button>
+        <button class="icon-btn mobile-only" id="close-sidebar" aria-label="Tutup menu">✕</button>
+      </div>
+
+      <div class="sidebar-action">
+        <button class="btn btn-primary btn-block" id="new-chat-btn">+ Obrolan Baru</button>
+      </div>
+
+      <div class="sidebar-section history-wrap">
+        <div class="history-head">
+          <span class="sidebar-label">RIWAYAT OBROLAN</span>
+          <button class="btn-link" id="clear-all-btn" title="Hapus semua riwayat">Bersihkan</button>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-row">
+          <span class="status-dot" id="ws-status-dot"></span>
+          <span class="status-text" id="ws-status-text">Menghubungkan...</span>
+        </div>
+        <button class="btn-link" id="export-chat-btn">Ekspor .md</button>
+      </div>
+    </aside>
+
+    <div class="workspace-main">
+      <header class="ws-header">
+        <div class="ws-header-left">
+          <button class="icon-btn mobile-only" id="open-sidebar" aria-label="Buka menu">☰</button>
+          <h2 class="ws-title" id="ws-session-title">Obrolan Baru</h2>
+        </div>
+        <div class="ws-header-right">
+          <button class="btn btn-outline btn-sm" id="back-to-landing-top">Landing Page</button>
+        </div>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-container" id="chat-messages"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <div class="composer-shell">
+          <div class="image-preview-bar hidden" id="image-preview-bar">
+            <img id="image-preview-thumb" src="" alt="Preview gambar" />
+            <span id="image-preview-name">gambar.png</span>
+            <button type="button" class="remove-img-btn" id="remove-image-btn" title="Hapus gambar">✕</button>
+          </div>
+
+          <form class="composer" id="chat-form">
+            <textarea
+              id="chat-input"
+              rows="1"
+              placeholder="Tulis pesan, soal, atau deskripsi gambar... (Shift + Enter untuk baris baru)"
+            ></textarea>
+
+            <div class="composer-toolbar">
+              <div class="toolbar-left">
+                <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp" hidden />
+                <button type="button" class="tool-btn" id="attach-btn" title="Lampirkan gambar atau foto soal">
+                  + Gambar
+                </button>
+                <select id="mode-select" class="mode-select" aria-label="Mode kerja">
+                  <option value="natural">Obrolan Natural</option>
+                  <option value="soal">Bedah Soal Lengkap</option>
+                  <option value="kode">Fokus Coding</option>
+                  <option value="gambar">Buat / Edit Gambar</option>
+                  <option value="upscale">Upscale 4K (Lampiran)</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary send-btn" id="send-btn">Kirim</button>
+            </div>
+          </form>
+        </div>
+        <p class="composer-note">Nalar mendukung obrolan teks, analisis foto, pembuatan gambar AI, dan upscale 4K langsung di chat.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
